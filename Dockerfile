@@ -10,11 +10,18 @@ VOLUME /tmp
 # Make port 8080 available to the world outside this container
 EXPOSE 8080
 
+# Create a non-root user to run the application
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
 # The application's jar file
 ARG JAR_FILE=target/SBtemplate-0.0.1-SNAPSHOT.jar
 
 # Add the application's jar to the container
 ADD ${JAR_FILE} SBtemplate.jar
+RUN chown appuser:appgroup /SBtemplate.jar
+
+# Switch to non-root user
+USER appuser
 
 # Run the jar file 
 ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/SBtemplate.jar"]
