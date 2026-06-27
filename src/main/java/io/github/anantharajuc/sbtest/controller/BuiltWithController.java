@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import io.github.anantharajuc.sbtest.repository.BuiltWithRepository;
+import lombok.extern.log4j.Log4j2;
 
 @Controller
 @RequestMapping("/bw")
+@Log4j2
 public class BuiltWithController 
 {
 	@Autowired
@@ -19,9 +21,14 @@ public class BuiltWithController
 
 	@GetMapping("/tech-stack")
 	public String builtWith(Model model, @RequestParam(defaultValue="0") int page)
-	{ 
-		model.addAttribute("data", builtWithRepository.findAll(new PageRequest(page, 5)));
-		System.out.println(model.toString()); 
+	{
+		if (page < 0)
+		{
+			throw new IllegalArgumentException("Page index must not be less than zero");
+		}
+
+		model.addAttribute("data", builtWithRepository.findAll(PageRequest.of(page, 5)));
+		log.debug("BuiltWith model: {}", model);
 		return "built_with";
 	}
 }
