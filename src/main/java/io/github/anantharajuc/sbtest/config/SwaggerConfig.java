@@ -12,7 +12,6 @@ import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 import static springfox.documentation.builders.PathSelectors.regex;
-import static com.google.common.base.Predicates.or;
 
 @Configuration
 @EnableSwagger2
@@ -29,7 +28,7 @@ public class SwaggerConfig
 	
 	private Predicate<String> postPaths() 
 	{
-		return or(regex("/api.*"), regex("/api.*"));
+		return regex("/api.*");
 	}
 	
 	private ApiInfo apiInfo() 
