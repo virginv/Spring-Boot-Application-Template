@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.github.anantharajuc.sbtest.exception.ResourceNotFoundException;
 import io.github.anantharajuc.sbtest.model.Person;
 import io.github.anantharajuc.sbtest.repository.PersonRepository;
+import io.github.anantharajuc.sbtest.util.ResourceLookupService;
 
 @RestController
 @RequestMapping("/api/")
@@ -25,6 +25,9 @@ public class PersonController
 {
 	@Autowired
 	PersonRepository personRepository;
+
+	@Autowired
+	ResourceLookupService resourceLookupService;
 	
 	@GetMapping("/person")
 	public List<Person> getAllPersons() 
@@ -35,7 +38,7 @@ public class PersonController
 	@GetMapping("/person/{id}")
 	public Person getPersonById(@PathVariable(value = "id") Long personId)
 	{
-		return personRepository.findById(personId).orElseThrow(() -> new ResourceNotFoundException("Person", "id", personId));
+		return resourceLookupService.findByIdOrThrow(personRepository, personId, "Person");
 	}
 	
 	@PostMapping("/person")
@@ -47,7 +50,7 @@ public class PersonController
 	@DeleteMapping("/person/{id}")
 	public ResponseEntity<?> deletePerson(@PathVariable(value = "id") Long personId) 
 	{
-		Person person = personRepository.findById(personId).orElseThrow(() -> new ResourceNotFoundException("Person", "id", personId));
+		Person person = resourceLookupService.findByIdOrThrow(personRepository, personId, "Person");
 		personRepository.delete(person);
 		return ResponseEntity.ok().build();
 	}
@@ -55,7 +58,7 @@ public class PersonController
 	@PutMapping("/person/{id}")
 	public Person updatePerson(@PathVariable(value = "id") Long personId,@Valid @RequestBody Person personeDetails)
 	{
-		Person person = personRepository.findById(personId).orElseThrow(() -> new ResourceNotFoundException("Person", "id", personId));
+		Person person = resourceLookupService.findByIdOrThrow(personRepository, personId, "Person");
 		
 		person.setName(personeDetails.getName());
 		person.setGender(personeDetails.getGender());

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import io.github.anantharajuc.sbtest.model.BuiltWith;
 
 @Repository
-public interface BuiltWithRepository extends JpaRepository<BuiltWith, Integer>
+public interface BuiltWithRepository extends JpaRepository<BuiltWith, Long>
 {
 
 }
