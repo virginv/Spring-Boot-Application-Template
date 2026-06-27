@@ -31,10 +31,16 @@ public class SBtemplateApplication implements CommandLineRunner
 	@Override
 	public void run(String... args) throws Exception 
 	{
-		System.out.println("Hello SB template");
-		log.info("Hello SB template");	
-		
-		applicationLogRepository.save(new ApplicationLog(ApplicationLogEnum.APPLICATION_START,"application started."));
+		log.info("Hello SB template");
+
+		try
+		{
+			applicationLogRepository.save(new ApplicationLog(ApplicationLogEnum.APPLICATION_START, "application started."));
+		}
+		catch (Exception e)
+		{
+			log.error("Failed to save application start log entry: {}", e.getMessage(), e);
+		}
 	}
 }
  

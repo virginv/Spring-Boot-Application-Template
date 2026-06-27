@@ -45,7 +45,7 @@ public class PersonController
 	}
 	
 	@DeleteMapping("/person/{id}")
-	public ResponseEntity<?> deletePerson(@PathVariable(value = "id") Long personId) 
+	public ResponseEntity<Void> deletePerson(@PathVariable(value = "id") Long personId) 
 	{
 		Person person = personRepository.findById(personId).orElseThrow(() -> new ResourceNotFoundException("Person", "id", personId));
 		personRepository.delete(person);
